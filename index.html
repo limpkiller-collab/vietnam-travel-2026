@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" class="theme-dark">
+<html lang="ko" class="theme-light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>닌빈·하노이 여행 대시보드 · 2026.12.02~12.06</title>
-<!-- v1.7 (2026.12.02) : ✨ AI 기능 — 💬 질문하기(일정·맛집·숙소 + 내가 입력한 사용경비 근거, 마켓브리핑 Ask GAS v1.4·같은 비밀번호) · 경비/일정/맛집/카페/숙소 추가 모달에 "AI로 채우기"(사진·링크·메모 → 입력칸 자동 채움, 확인 후 저장) · 일정 추가도 보고 있는 DAY로 날짜 자동 선택 -->
+<!-- v1.8 (2026.12.02) : 디자인 개편 — 코랄 3색(바탕·글자·포인트, Airbnb 참고)·밝은 화면 기본·각진 형태 · KPI 카드 → 요약 칩 3개(여행 며칠째·다음 일정·현장 누적 예산 사용) · 제목 아래 컨셉 문구 제거 · 일정 = 한 줄 체크리스트(완료 체크·진행률, 펼치면 상세 정리 + 구글지도·길찾기, ⋯ 메뉴로 편집/삭제, 시간순 정렬) · 맛집·카페 = 사진 타일 그리드(구글 지도 사진) + 상세 시트 · 카페 유형 필터 · 삭제 경고 문구 · 완료/삭제 상태 클라우드 동기화 -->
+<!-- v1.7 (2026.12.02) : ✨ AI 기능 — 💬 질문하기(일정·맛집·숙소 + 내가 입력한 사용경비 근거, 마켓브리핑 Ask GAS v1.4·같은 비밀번호) · 경비/일정/맛집/카페/숙소 추가 모달에 "AI로 채우기"(사진·링크·메모 → 입력칸 자동 채움, 확인 후 저장) · 일정 추가도 보고 있는 DAY로 날짜 자동 선택 · 맛집·카페·숙소 추가 버튼도 일정 탭과 같은 작은 네모 버튼으로 통일 -->
 <!-- v1.6 (2026.12.02) : 일정 탭 [+ 💸 사용경비]가 보고 있던 DAY로 날짜 자동 선택 · 정보 탭에 🏧 ATM 출금 카드 추가 — VPBank 무료 출금, 토스뱅크·트래블로그·트래블월렛 수수료 면제 한도, 공항·땀꼭·닌빈·호아루·하노이(Astoria) VPBank 위치 · 버튼명에서 + 제거 · 하노이 숙소 Astoria만 유지(WECOZY 제거, 숙소 KPI 2,569,770₫) · 푸터 문구 간소화 -->
 <!-- v1.5 (2026.11.17) : 12/2 공항 픽업 확정 — 선샤인 홈스테이 1,100,000 VND(톨비·기타요금 포함) KPI·일정·예산·정보 탭 반영 · 호스트 Nga(+84 98 266 74 63 · WhatsApp) 숙소 카드·정보 탭 등록 -->
 <!-- v1.4 (2026.11.17) : 숙소를 실제 예약 상태로 정리 — 무료취소 8곳 카드 제거(확정 3곳만 유지: 땀꼭 선샤인 · 하노이 Astoria · 하노이 WECOZY) · KPI·탭 카운트(11→3)·안내문·지역 칩·숙소 체크리스트 갱신 -->
@@ -302,7 +303,7 @@ footer{text-align:center;padding:40px 0 60px;color:var(--text-secondary);font-si
 .pd-btn-route{background:var(--tag-transport);color:var(--tag-transport-text);border:1px solid var(--border)}
 .gmap-link{font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--tag-transport);color:var(--tag-transport-text);font-weight:700}
 html.theme-dark .day-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
-.crud-bar.compact .btn-add{border-radius:8px;padding:5px 12px;font-size:12px}
+.crud-bar .btn-add{border-radius:8px;padding:5px 12px;font-size:12px}
 .menu-filters .region-btn{font-size:12px;padding:6px 12px}
 .alert-box{background:var(--tag-night);color:var(--tag-night-text);border-radius:12px;padding:12px 16px;font-size:13px;margin-bottom:16px}
 .ai-fill{background:var(--surface-hover);border:1px dashed var(--accent);border-radius:14px;padding:12px;margin:2px 0 16px}
@@ -323,6 +324,106 @@ html.theme-dark .day-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) 
 .ai-filled{animation:aiGlow 1.6s ease}
 @keyframes aiGlow{0%{box-shadow:0 0 0 3px rgba(59,130,246,.55)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}
 </style>
+<style id="v18">
+/* ===== v1.8 — 코랄 3색(바탕·글자·포인트) · 각진 에디토리얼 · 체크리스트 일정 · 사진 타일 ===== */
+html.theme-light{--bg:#FFFFFF;--surface:#FFFFFF;--surface-hover:#F7F7F7;--border:#DDDDDD;--text:#222222;--text-secondary:#717171;--accent:#FF385C;--on-accent:#FFFFFF}
+html.theme-dark{--bg:#121212;--surface:#1B1B1B;--surface-hover:#262626;--border:rgba(255,255,255,.14);--text:#F7F7F7;--text-secondary:#A3A3A3;--accent:#FF5A76;--on-accent:#FFFFFF}
+html.theme-light,html.theme-dark{--radius:0px;--accent-secondary:var(--accent);--positive:var(--text);--negative:var(--accent);--warning:var(--accent);--info:var(--text);
+--day1:var(--accent);--day2:var(--accent);--day3:var(--accent);--day4:var(--accent);
+--tag-flight:var(--surface-hover);--tag-flight-text:var(--text-secondary);--tag-food:var(--surface-hover);--tag-food-text:var(--text);--tag-cafe:var(--surface-hover);--tag-cafe-text:var(--text-secondary);--tag-spot:var(--surface-hover);--tag-spot-text:var(--text-secondary);--tag-hotel:var(--surface-hover);--tag-hotel-text:var(--text);--tag-transport:var(--surface-hover);--tag-transport-text:var(--text-secondary);--tag-night:var(--surface-hover);--tag-night-text:var(--text);--tag-dog:var(--surface-hover);--tag-dog-text:var(--text-secondary)}
+body *:not(.sync-dot):not(.leaflet-container *){border-radius:0!important}
+.badge-type,[class*="badge-"]{background:var(--surface-hover)!important;color:var(--text-secondary)!important;border:0!important}
+.badge-must{background:var(--accent)!important;color:var(--on-accent)!important}
+.main-tab.active,.region-btn.active,.btn-submit,.ai-go{color:var(--on-accent)}
+.region-btn.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+h1 .grad{background:none!important;-webkit-background-clip:initial!important;-webkit-text-fill-color:currentColor!important;color:var(--accent)!important}
+.alert-box{border-left:3px solid var(--accent)}
+.exp-bar-fill,.exp-bar-fill.warn,.exp-bar-fill.over{background:var(--accent)}
+.day-hotel-card{border-left-color:var(--accent)}
+/* 히어로 */
+.hero{text-align:left;padding:30px 24px 14px}
+.hero-badge{background:none;border:0;padding:0;font:700 11.5px Inter,'Noto Sans KR',sans-serif;letter-spacing:.02em}
+.hero h1{font-size:30px;letter-spacing:-.04em;line-height:1.2;margin:6px 0 4px}
+.hero .subtitle{font-size:13px;padding-bottom:14px;border-bottom:3px solid var(--text)}
+.kpi-grid{display:none!important}
+.k3{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px 0 4px}.k3::-webkit-scrollbar{display:none}
+.k3 .c{flex:1 0 auto;min-width:118px;max-width:78vw;background:var(--surface);border:1px solid var(--border);padding:10px 14px}
+.k3 .c span{display:block;font-size:11px;color:var(--text-secondary)}
+.k3 .c b{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k3 .c b i{font-style:normal;color:var(--accent)}
+/* 메인 탭: 밑줄형 */
+.main-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;border-bottom:1px solid var(--border);margin:14px 0 18px}
+.main-tabs::-webkit-scrollbar{display:none}
+.main-tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:9px 0;white-space:nowrap}
+.main-tab.active{background:none;color:var(--accent);border-bottom-color:var(--accent);font-weight:900}
+/* 일정: 한 줄 체크리스트 */
+.timeline{padding-left:0}.timeline::before{display:none}
+.tl-item.cl{margin:0;border-bottom:1px solid var(--border)}
+.tl-item.cl>.tl-dot,.tl-item.cl>.tl-card{display:none}
+.cl-prog{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary);margin:6px 0}.cl-prog b{color:var(--text)}
+.cl-bar{height:6px;background:var(--surface-hover);overflow:hidden;margin-bottom:6px}.cl-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.cl-hd{display:flex;align-items:center;gap:10px;padding:13px 0;width:100%;text-align:left;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer}
+.cl-ck{flex:none;width:22px;height:22px;border:2px solid var(--text);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent}
+.tl-item.done .cl-ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tl-item.done .cl-tt{text-decoration:line-through;color:var(--text-secondary);font-weight:500}
+.cl-tm{flex:none;width:42px;font:700 13px Inter,sans-serif;color:var(--text-secondary)}
+.cl-tt{flex:1;min-width:0;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-item.open .cl-tt{white-space:normal;font-weight:900}
+.cl-ar{flex:none;color:var(--text-secondary);font-size:10px;transition:transform .2s}.tl-item.open .cl-ar{transform:rotate(180deg)}
+.cl-bd{display:none;padding:0 0 16px 32px;position:relative}.tl-item.open .cl-bd{display:block}
+.cl-when{font:700 12px Inter,'Noto Sans KR',sans-serif;color:var(--accent);margin-bottom:8px;padding-right:36px}
+.cl-bd ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin:0 0 10px;padding:0}
+.cl-bd li{font-size:13px;padding-left:12px;position:relative}.cl-bd li::before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--text-secondary)}
+.cl-info{background:var(--surface-hover);padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:12.5px;margin:0 0 10px}
+.cl-info dt{color:var(--text-secondary);white-space:nowrap}.cl-info dd{min-width:0;margin:0;word-break:break-word}
+.cl-bd .nearby-box{margin:0 0 10px}
+.cl-btns{display:flex;gap:6px;flex-wrap:wrap}
+.sbtn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 12px;white-space:nowrap;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;cursor:pointer}
+.sbtn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.more-btn{position:absolute;top:-6px;right:0;width:30px;height:30px;font-size:18px;line-height:1;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.more-menu{position:absolute;top:26px;right:0;z-index:40;background:var(--surface);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.25);min-width:120px;display:none}
+.more-menu.on{display:block}
+.more-menu button{display:block;width:100%;text-align:left;padding:10px 14px;font-size:13px;font-weight:700;background:none;border:0;color:var(--text);font-family:inherit;cursor:pointer}
+.more-menu button:hover{background:var(--surface-hover)}
+.more-menu button.del{color:var(--accent)}
+/* 맛집·카페: 사진 타일 그리드 */
+.list-grid{grid-template-columns:repeat(3,1fr)!important;gap:2px!important}
+@media(min-width:700px){.list-grid{grid-template-columns:repeat(4,1fr)!important}}
+@media(min-width:1000px){.list-grid{grid-template-columns:repeat(6,1fr)!important}}
+.list-card.tile{aspect-ratio:3/4;padding:10px;border:0;background:var(--surface-hover) center/cover no-repeat;justify-content:flex-end;gap:2px;overflow:hidden;cursor:pointer;min-width:0}
+.list-card.tile>*{position:relative}
+.list-card.tile .list-desc,.list-card.tile .reco,.list-card.tile .address,.list-card.tile .list-meta,.list-card.tile .badge-type,.list-card.tile .btn-delete,.list-card.tile .star-mark{display:none!important}
+.list-card.tile .list-card-header{display:block}
+.list-card.tile h3{font-size:13px;font-weight:900;line-height:1.25;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.list-card.tile .cn-name{font-size:10.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-card.tile.ph{color:#fff}.list-card.tile.ph .cn-name{color:#fff;opacity:.85}
+.list-card.tile.ph::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.82) 100%)}
+.tile-em{position:absolute!important;top:9px;left:10px;font-size:26px}
+.tile-rt{position:absolute!important;top:8px;right:8px;font:900 12px Inter,sans-serif;color:var(--text-secondary)}
+.ph .tile-rt{background:rgba(0,0,0,.55);color:#fff;padding:2px 6px}
+.tile-pin{position:absolute!important;top:8px;left:8px;font-size:9.5px;font-weight:900;background:var(--accent);color:var(--on-accent);padding:2px 7px}
+.tile:not(.ph) .tile-pin{top:auto;left:auto;bottom:9px;right:9px}
+.region-section-title{font-size:13px;color:var(--text-secondary);margin-bottom:8px}
+.grid-legend{font-size:11.5px;color:var(--text-secondary);margin:-12px 0 20px}
+/* 상세 시트 */
+.ps-dim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1250;display:none;align-items:flex-end;justify-content:center}.ps-dim.on{display:flex}
+.ps{background:var(--surface);color:var(--text);width:100%;max-width:520px;border-top:3px solid var(--text);padding:20px 20px 28px;max-height:84vh;overflow:auto;position:relative}
+.ps-pic{height:190px;background:var(--surface-hover) center/cover no-repeat;margin:-20px -20px 16px}
+.ps-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ps-h h3{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.ps-x{font-size:18px;color:var(--text-secondary);padding:2px 6px;background:none;border:0;cursor:pointer}
+.ps-mt{font-size:12px;color:var(--text-secondary);margin:4px 0 12px}.ps-mt b{color:var(--accent)}
+.ps p{font-size:13.5px;margin-bottom:10px}
+.ps-act{display:flex;gap:6px;align-items:center;position:relative}
+.ps-act .more-btn{position:static;margin-left:auto}
+.ps-act .more-menu{top:auto;bottom:34px}
+.confirm-msg{color:var(--accent)!important;font-weight:700}
+.region-filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+.region-filters::-webkit-scrollbar{display:none}
+.region-filters .region-btn{flex:none;white-space:nowrap}
+.day-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{flex:none}
+</style>
 </head>
 <body>
 <div class="viz-menu">
@@ -341,7 +442,7 @@ html.theme-dark .day-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) 
 <section class="hero container">
   <div class="hero-badge animate">✈ 비엣젯 VJ961 · VJ960 &nbsp;|&nbsp; 인천 ↔ 하노이</div>
   <h1 class="animate delay-1">🇻🇳 닌빈 · <span class="grad">하노이</span> 여행</h1>
-  <p class="subtitle animate delay-2">2026.12.02(수) ~ 12.06(일) 새벽 귀국 · 3박 · 땀꼭 2박 + 하노이 1박 · 여유롭게 쉬면서 관광은 적당히</p>
+  <p class="subtitle animate delay-2">2026.12.02(수) ~ 12.06(일) 새벽 귀국 · 땀꼭 2박 + 하노이 1박</p>
 </section>
 <div class="container">
   <div class="kpi-grid">
@@ -525,12 +626,12 @@ html.theme-dark .day-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) 
 </div></div>
 
 <div class="confirm-overlay" id="confirmOverlay" onclick="if(event.target===this)closeConfirm()"><div class="confirm-box">
-  <div class="confirm-icon">🗑️</div><div class="confirm-title">삭제할까요?</div><div class="confirm-msg">이 항목을 삭제하면 되돌릴 수 없어요.</div>
+  <div class="confirm-icon">🗑️</div><div class="confirm-title">삭제할까요?</div><div class="confirm-msg">삭제 시 되돌릴 수 없습니다</div>
   <div class="confirm-btns"><button class="confirm-btn-cancel" onclick="closeConfirm()">취소</button><button class="confirm-btn-del" id="confirmDelBtn">삭제</button></div></div></div>
 
 <div class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">☁️ 연결 중...</span></div>
 <div class="sync-toast" id="syncToast"></div>
-<footer>🇻🇳 닌빈·하노이 여행 대시보드 · <b>v1.7</b> · <span id="footer-rate">1 VND ≈ 0.055원</span></footer>
+<footer>🇻🇳 닌빈·하노이 여행 대시보드 · <b>v1.8</b> · <span id="footer-rate">1 VND ≈ 0.055원</span></footer>
 <script>
 /* ===== 데이터 ===== */
 var DAY_ROUTES={"1": [["노이바이 공항 T2", 21.2187, 105.8042], ["선샤인 홈스테이 (땀꼭)", 20.2185, 105.934], ["땀꼭 선착장 · 산책", 20.2155, 105.937], ["Hà Ngân 숯불 분짜 (저녁)", 20.2177, 105.9537], ["마사지 (선착장 근처)", 20.216, 105.936]], "2": [["선샤인 홈스테이", 20.2185, 105.934], ["짱안 보트 투어", 20.2547, 105.9147], ["Tam Coc Pet Coffee", 20.2248671, 105.9167496], ["항무아 전망대 🌇", 20.231, 105.936], ["Crispy Bread (항무아 입구)", 20.229, 105.933], ["Chef Hien (저녁)", 20.215414, 105.9369546], ["호아루 올드타운 🏮", 20.2633839, 105.9681679]], "3": [["선샤인 홈스테이", 20.2185, 105.934], ["빗동 사원 (자전거)", 20.2177, 105.9216], ["분짜 74 Hàng Quạt", 21.0325441, 105.8488354], ["Astoria (체크인)", 21.0294, 105.8488], ["호안끼엠 호수", 21.0287, 105.8524], ["Café Đinh", 21.0318, 105.853], ["Mr Bảy 반쎄오", 21.0320859, 105.8469008], ["기찻길 마을", 21.0328, 105.8461]], "4": [["퍼 밧단", 21.0336, 105.8466], ["Cafe Phố Cổ", 21.0316, 105.8513], ["동쑤언 시장", 21.0383, 105.8497], ["Astoria (체크아웃)", 21.0294, 105.8488], ["반미 짬", 21.0281299, 105.8425857], ["Hoa Xa Cafe", 21.0399798, 105.8501976], ["롱비엔 다리 🌇", 21.0428, 105.858], ["숯불고기집", 21.0336071, 105.847059], ["Chè Bốn Mùa", 21.0348, 105.8497], ["노이바이 공항 ✈️", 21.2187, 105.8042]]};
@@ -587,7 +688,7 @@ function setActive(filterId,btn){document.querySelectorAll('#'+filterId+' .regio
 
 /* ===== 일자별 지도 (Leaflet) — 좌표는 근사치 ===== */
 var MAPS={},BOUNDS={},TILELAYERS=[];
-var DAY_CSS={1:'#3b82f6',2:'#8b5cf6',3:'#10b981',4:'#f59e0b'};
+var DAY_CSS={1:'#FF385C',2:'#FF385C',3:'#FF385C',4:'#FF385C'};
 /* CARTO 베이스맵이 API 키를 요구하게 되어(2026) OSM 표준 타일 사용 · 다크모드는 CSS 반전 필터 */
 function tileUrl(){return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'}
 function initMaps(){if(typeof L==='undefined')return;Object.keys(DAY_ROUTES).forEach(function(n){
@@ -733,7 +834,7 @@ if(!d.title||!d.amt){alert('항목명과 금액을 입력하세요');return}
 lsAdd(LS.expense,d);if(d.day!=='pre')renderExpenses(Number(d.day));renderSpend();closeModal('expense');clear(['ef-title','ef-amt']);document.getElementById('ef-hint').textContent=''}
 
 /* ===== 사용경비 종합 탭 ===== */
-var SP_CAT_COLOR={'항공':'#3b82f6','숙박':'#ec4899','식비':'#fb923c','카페·간식':'#a78bfa','입장료':'#34d399','교통':'#22d3ee','마사지':'#f472b6','쇼핑':'#f59e0b','기타':'#94a3b8'};
+var SP_CAT_COLOR={'항공':'#222222','숙박':'#717171','식비':'#FF385C','카페·간식':'#FF8FA3','입장료':'#B0B0B0','교통':'#E31C5F','마사지':'#FFC2CC','쇼핑':'#484848','기타':'#DDDDDD'};
 var spFilterDay='all',spFilterCat='all';
 function spBudgetKrw(){var s=REC_HOTEL_VND;for(var k in DAY_BUDGET)s+=DAY_BUDGET[k];return krw(s)+FLIGHT_KRW}
 function openScheduleFromTab(){var a=document.querySelector('.day-content.active');var d=a?a.id.replace('day',''):'1';var sel=document.getElementById('sf-day');if(sel.querySelector('option[value="'+d+'"]'))sel.value=d;openModal('schedule')} function openExpenseFromSchedule(){var a=document.querySelector('.day-content.active');var d=a?a.id.replace('day',''):'1';var sel=document.getElementById('ef-day');if(sel.querySelector('option[value="'+d+'"]'))sel.value=d;openModal('expense')} function openExpenseFromSpend(){var sel=document.getElementById('ef-day');if(spFilterDay!=='all')sel.value=spFilterDay;var cs=document.getElementById('ef-cat');if(spFilterCat!=='all')cs.value=spFilterCat;openModal('expense')}
@@ -791,7 +892,7 @@ function fbExpensesV2(){var CM={'항공':'flight','숙박':'hotel','교통':'tra
 return lsLoad(LS.expense).map(function(e){var cur=e.cur==='KRW'?'KRW':'VND';return{amount:Number(e.amt)||0,currency:cur,exchangeRate:cur==='KRW'?1:(Number(e.rate)||VND_KRW),exchangeRateDate:e.rateDate||'',category:CM[e.cat]||'etc',date:DAY_ISO[e.day]||'',day:e.day==='pre'?0:Number(e.day),desc:e.title||'',place:e.title||'',link:'',prepaid:e.day==='pre'}})}
 function scheduleSyncToFirebase(){if(!fbDB)return;setSyncStatus('syncing','☁️ 동기화 중...');clearTimeout(_syncTimer);_syncTimer=setTimeout(pushToFirebase,3000)}
 function pushToFirebase(){if(!fbDB)return;
-var payload={expenses:fbExpensesV2(),localExpense:lsLoad(LS.expense),food:lsLoad(LS.food),cafe:lsLoad(LS.cafe),schedule:lsLoad(LS.schedule),hotel:lsLoad(LS.hotel),_ts:Date.now(),_version:TRIP_CODE};
+var payload={expenses:fbExpensesV2(),localExpense:lsLoad(LS.expense),food:lsLoad(LS.food),cafe:lsLoad(LS.cafe),schedule:lsLoad(LS.schedule),hotel:lsLoad(LS.hotel),done:lsLoad(LS_DONE),hidden:lsLoad(LS_HIDDEN),_ts:Date.now(),_version:TRIP_CODE};
 _lastFbTs=payload._ts;try{localStorage.setItem(TRIP_CODE+'_fbts',String(payload._ts))}catch(e){}
 setSyncStatus('syncing','☁️ 저장 중...');
 fbDB.ref(FB_REF).set(payload).then(function(){setSyncStatus('ok','☁️ 최신');showSyncToast('☁️ 클라우드에 저장되었습니다')})
@@ -806,6 +907,7 @@ if(r.food)localStorage.setItem(LS.food,JSON.stringify(r.food));
 if(r.cafe)localStorage.setItem(LS.cafe,JSON.stringify(r.cafe));
 if(r.schedule)localStorage.setItem(LS.schedule,JSON.stringify(r.schedule));
 if(r.hotel)localStorage.setItem(LS.hotel,JSON.stringify(r.hotel));
+localStorage.setItem(LS_DONE,JSON.stringify(r.done||[]));localStorage.setItem(LS_HIDDEN,JSON.stringify(r.hidden||[]));
 localStorage.setItem(TRIP_CODE+'_fbts',String(r._ts));localStorage.setItem(TRIP_CODE+'_seeded','1')}catch(e){}
 location.reload()}
 else setSyncStatus('ok','☁️ 최신')},
@@ -871,7 +973,137 @@ window.travelLive=function(){var L=[];var now=new Date();L.push('현재 기기 �
   [['schedule','추가 일정','title'],['food','추가 맛집','name'],['cafe','추가 카페','name'],['hotel','추가 숙소','name']].forEach(function(c){var a=lsLoad(LS[c[0]]);if(!a.length)return;L.push('['+c[1]+' '+a.length+'건]');a.forEach(function(x){L.push(JSON.stringify(Object.assign({},x,{_id:undefined})))})});
   return L.join('\n').slice(0,12000)};
 
-document.addEventListener('DOMContentLoaded',function(){seedPrepaid();fetchRate();initMaps();initCrudBars();initAiFill();decoratePlaces();initDayExtras();renderSpend();startFirebaseListener();
+/* ===== v1.8 — KPI 칩 · 일정 체크리스트(펼침 상세·지도·⋯ 편집/삭제) · 맛집/카페 사진 타일 + 상세 시트 ===== */
+var PLACE_IMG={"An Tam Coc Restaurant & Coffee": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SlZM6nmTon6_Vfd9tFx0TW4wXVK0wpPkkcSPNBEK7SjP8FwRkFo3ce-73uE1ZYd3JfgNEklFfTBFGbmv1aKgfn-OudE36slihovcKkG5g0cQFoSnJAwcYwk7_p0P1xWNl2L_tzS0zTvwc=w400-h533-k-no", "Chef Hien Restaurant": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SkC_18kbjD0uLylIQ68pwqyMmWQ1YH8h5xmrKOZEHwaY_F-d8h0wltLwOzYWteBS7_vCI6ugj9xQRZLYSIV44WnYMXBvYMfnwKmj7Aa87r0FEjk3sbo-zu9sPD4ZaSN1gNiLl5G76NT9lL=w400-h533-k-no", "Thảo Béo Restaurant": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Smg3hXhERG5T23-qnBo5DRiEWIUIcMwiJ3VFYFAIcW_7aJuKdAda9J33tt-Q1KbZndna1UOZBZR3gR8OrDz7XkF0CfgYl1wyGqAMZmf7WDkW-sxLrXbBw_Qmjpnj-4xg51Bil1gd1BcpA=w400-h533-k-no", "HOANG Cuisine": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rk1sn3SRUcuD63qPO17WEdkqkzzuNvFC3zQI_2KcaOr7EmPrcd8uC_pCKREUoddYaTQhB44W7mLRP5k11rEESRzA01uNDPnuM8HJ7iH_dvYoFunHrQRO6F0dU8cbNyMLpz8YNji0rVTMpK=w400-h533-k-no", "Bún Phở Quốc Dân": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sle_LOxXF3cXVgRaxPD8A4kw78SOmTXpf4hc1qCM4R10WNs1qw_fnokkuMYhYNUHTYcQ1xnJiB7Cmdb6fVd57snNNbS3QgYoSjQsiYQUjFEK9c7-F3s0nbiWawTidJFa-Quyq5rw=w400-h533-k-no", "Hà Ngân Tam Cốc": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T4It6LbXSqTz7Do7NLt55RkJQ2vUMI_E7Xe5YH-vOHTH7-ZeybbAQWjdoDxLQqf8z5GRbk_B42R8HOlN1kqiSTeTz1Z4rfW-i4vAvTEv4Ea-Z8fTvK65ZVLwpou7emRnjlAxbWqKO4i5rR=w400-h533-k-no", "Vi Tam Coc Food & Drink": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TMcesXy5_9jPcK48lqtnzoG-HYvTMk2BId44Vv-iFR93yAO5MLTBuQwTvQpq_NgGUPUv38O6AGfKGeMTnQiFuOijrFOSnZ1uTZgNTpF8HgaeshrHEte7z4ru4NuUvZLTwgpl88xgQsVw0V=w400-h533-k-no", "Pig Family Cafe & Restaurant": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ql0uFl9P6GtfOtrXJP4p0WbxIfwvgpUSbM2T0qTS2QivKu9paWmLOGv_D3B-tIen29MkyFpRRv7sdQkg1kgx0Ajp_3q7TCVnkX9dzXDeTZqIcqTr2bUshkE8nUAIluKHm1WXU=w400-h533-k-no", "Thuy Linh Restaurant": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TCWXZ8VnllasZ6RyX4_MCprU-gpPCqluD2KyPTFT_3wQmyWqcuxHD3sl43VSxtIjyIFnt6BRIgXffcNOWzUhXgrKGoqriKmgOZaFkAijyjXEAbs1NB3-9mqQ2bxx9OG2wdePKb4MDLqTRG=w400-h533-k-no", "The Last Drop Cafe & Restaurant": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RKZYkYje69eqODFUVo8EM-guiICKMuJj8DtBnpOrc8HWzHBTybjloBipwVvXg5jKQr2ctILRLe3YiRwLSR7pttOcz95mXONqJkaahr4WLWhw9x57TnHG9MMbIP9lgt-ckT3LaQ=w400-h533-k-no", "Trang An Riverside Garden": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QK93ag760x57DOh5-_bnMPjbBSg4eFzdV5xl4zuvVXFYQifAUlFt-vol_7Pc7SCy23tCvJ9rxth8uL1xLdb7CAgtmGy3m0EDX9S5MR24i3M4iPtycnSOP7areu0YX_c7_tnEBzMRxwsyk=w400-h533-k-no", "Moon Restaurant & coffee": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RD9exZr5Kz-hPR59unfqzINdAS1NCk7Tl94JLx88tjM9uQBaOg3-LCcCewPR6YvzdS47xGyZltXk2xw4qrJBxpG3GgFUPcxiLShfz2ROdyNuoxgApKKKfT3GXg2tjucLZnhO5X88TuJ_w=w400-h533-k-no", "분짜 74 Hàng Quạt": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Se5Mc_VWj5P5_pAWDoLiYs2K2Q_BYsim-bYIOSObvwZU8APs9ulgy6-kElN69wgHNpPsgciV3FN3PjeG1VR9sT1nlwrw997ecPWKvxA4eFw9CeEvpuSNv0541ydLTs685ho1j6kMIljee5=w400-h533-k-no", "Mr Bảy 반쎄오 (79 Hàng Điếu)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SEZUutOtGlisSQHiPNIujcShF_EfcqJOmOdmyeo9pFnlSrtHQKCk3T8S45mYEhjTw6HNCXTwvAhul7vkANF-nCMrtgosW445HMTicMGnz7p5gjP1B9L1j0xbdZAyejCBBDmxXUkjrZs0I=w400-h533-k-no", "퍼 밧단 (Phở Bát Đàn)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RHZGGP1jt5zQRPY_E0iHmuVWGVIjtgev3TIQljRjzlGL-oxaKFPyBTWEDjR0Mi2UoGXbAzHSd3TZzz80lblG8PS5W8HZgTOzH6rmXbxYzxTRai3euhLIxbdT9eYmlirmyxIPIpCkCT1-E=w400-h533-k-no", "반미 짬 (Bánh mì Trâm)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QHpJQ_utw3DoWZff2nAhQs8skE45BFnZ5Z2t8AeBaCvcnJ4qDvLzUu9WPsdLJVSW_19hgNUGXIB0tXsn-z3cQf8tuYEb2ti1S-hZywPPidzeMtYk0_WPqt-IbqjF6IyGCb3EtnYimiRo4=w400-h533-k-no", "숯불고기집 (Quán thịt nướng khói)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SU9sVz0RudJtZGLi4hUvwc3Np2MDrvaEgat_Sn9h3SebTdSXnojFOHYw-tTZoMli37uYExhkBf3XPkF8SxLI6E8HM_b78XmLhCEAszfQ_1RX-s-PQiIrvbIWeea_mMrQyeERoMuNVLMen_=w400-h533-k-no", "Chè Bốn Mùa": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rt6dPbES7Kv6IgZBwFFRvBcsoeDgei5MCQOlIIhWIJ6d3H5b5eM7x2jnGHjMoSaiJDW9D-DCcUh07qwv7fdhxWTds-ql9MENf_ZGcHSbwmjrumKrMF9kxw05c_G3fRSLGClSQl=w400-h533-k-no", "퍼 10 리꾸옥수": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RYtOfgy_NmPYPgf0ATWYdkpLcmOeSA6Paeqw8eNzrduk894rH4eVbtB_XC4eOgoOJJ6SOzFnnfthJmNqWXoSGmyOZKbAKicdiTVAURn6FtqUEOaR-HC_lvyzQzHI9xo23dy8EuInGteno=w400-h533-k-no", "바잉꾸온 타잉번 (Bánh cuốn Thanh Vân)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SXdT2aXvjOwgtwiNxs0QHtIlmCLxWtmj9hGFdHdq93wXGQDRztjwq8q_RnidHAIkw7XqyexpqS2EGqcElblUvIZq-qSUf0i3U28vx-4ab2roaM_nP0T1iMCE6ydewpysHKLf24kefA5wHM=w400-h533-k-no", "장어 당면 (Miến lươn Đông Thịnh)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RxRSHuWqxKXf8GNvgl6Lhjzpxuo1pNDhXT-E2ScuScvFvDIumd0nO3hgnHI0-V-bAraQ3qlEWayXiIi4A6bygKzI--AkQzL3KIdWjhwJk-kzz2woKLw2IrjQ_2B-ZmWB9Vj5kD=w400-h533-k-no", "퍼가 응엣 (Phở Gà Nguyệt)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S_Xo0HeW3S-QjBDGKVa6JKHlAAiodfCaVq8hl2ZzM_AkYIxs_VlATQHwMWfQJMEHuGOEobzMrDbb1dBKZUhW3-eeHuHN_fLrdXHksz2LWFjY4jc3xd3Z4LMTGsqHkoYG3NEzQM-VZjWcG2=w400-h533-k-no", "MẸT (Met 2)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9THXY0KrVQMKLUqcle1tOzES6Y8xpBqPIiqaMsdW2b-M5KQqziqGeeDmVU3WZ0H3AdwD-wSeafFFslDyHiI0SdDFUdaeImu88H58PGz7x3rfnH1OzW6OcSWR3vbrSYZd-Yyvynp=w400-h533-k-no", "분리에우 Hàng Bạc": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QtRjKdIuLMuErLF9_S0GnPDGjImaQiNtRZ85aoBTyHZPbET5m9IXX6IErDFYo4EjCPdplwDlm-9ZnZNsSv2wexWQJhl0XluRQ8mDOnZxJnAup_lDNs5m-0Dt5H6reV56K--4CiF7nMh_CD=w400-h533-k-no", "반미 Bà Dần": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QWUnEA88phLogOcesiu1bNKMQi0u2Vdk5DU9E79iAHAOqApAxPr3WKKP5KmlVZVfBjPDyJl3J_ijIypwnsLSyH3Z9Q2obAXzc4oQ5pYXf5SmwfceawRNIcndacNMidV7-YdJn_E98G5Rn9=w400-h533-k-no", "분옥 응우오이 (Bún ốc nguội)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RQL7efxe8O3axq7vlu18YHz8zIIxKjvz5c16D1ZyDjxzn2J2wHWzJSlfDAebd-FYuo2ySriXyU2MBVT-zYa626L7JKMRNlVkdv60LUIgsmHCgg2HsabhFI01smA49d5vlKJ4n5=w400-h533-k-no", "Tam Coc Pet Coffee": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RWUEHSNJZZg7DyBdb-WJjhOY_NSQwtZxUlbNgYL09WoymWcU88BSRt7BhcnU6EquDIU0rGoOgeFYKLj_2YXfoOpAsSVFKcYq10O91WYUkJruj_vQRdu6KLHItUj412Kd7l0v_1J3YM1xbJ=w400-h533-k-no", "Crispy Bread & Vegan Food": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TIW3M0QmmrATKN7Jkt3WK7apJkAGOd0ltIjGckN6zqU9-rY8o5Nl81hOqmp8cCLoYikQHf6ytb7TwLCbmmh48RXjLCOdWP0scUwUOxTMsPBpLvsDtaRBICUIxu56TVlVh7jqU=w400-h533-k-no", "+ Xanh Coffee": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RPZ-wjJuNYEh0ARbHmW0_EFawVkzm-5pA5z3tW724ntJ5s_HOJgNLEBaVXmg1ArkYZEJnqRI8fyB-5q_PgsnBuhG09h8qIO9je-RK19fWbyyAuR_N7denJOmuNEd0l4wzxwXO3ZHZff3Q=w400-h533-k-no", "Brick Coffee Shop": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TweSJ1luqe0LpyItEZxEEjP_TAGrZhppi72IHKCpGDucg1mEMq0H9t_oztHmLn5VuiRPs8JoQU5BKIniWpA95SrJ833GnQczMrznds6NR1VrcBkBl-gyBBVjgLZwBU95d8okmk=w400-h533-k-no", "COCO.A Cafe": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qva7FSHAITwI6O7PjCjB0U7abLgXA1pbXcvJRc00HRyXZTSNZzD1i_rk1YeshhpGRPnFb-u_IsKa6qQdoYTJwuugk_lcz7bntRyjYrgC1MqcoF1gMAPafLnBdGZcjujhDTVORcgyytfew=w400-h533-k-no", "Bie's Cafe": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RpN6FC_BjjvJcMXaHeEtx8WdwvEHmzg5Q42oOEdAzgwfG-oJeL9uZPgGa2Hy_yRlqotV5T89SGbxmj5ly87v3UX38FXSU3VBOw_kYtZ9ehVc_B4E5sNTMdh8gMtXrmwU7hPojhoUJ6hcmt=w400-h533-k-no", "Café Đinh": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QoTnIq_C9150mdeQN1FTENKgtFP7w9_ZMABG2MXbt-ZEB50GYUw2Ws8teE_5SXoYo2q9Db7-l0aLvztryAkZXowH0dzYccc_Pd0Lqv_wXS3f9InYD5c6W_pt1v6X0El3ssyXRLqOnoLkXy=w400-h533-k-no", "Cafe Phố Cổ": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q44RMACTjNSrFATadS01Dj5FpPbuIK3xaGWpFm-yvwSCTTC-Q5ft7lvEspYkgJ_aZ2RlNp2_wX_YmESlctoUz3J7fKmunzsjqqWwZXTNsuGYzKxSCaJR3VHpdQcl6Ve28ZOx9o3LL3e884=w400-h533-k-no", "Hoa Xa Cafe": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TvZ-QCWcO_Jgvl0jYHuHSBuol-tWa5dxMckXj7yMI4QQY77nADFmtv0-pvX7zhy1UY23wcPlo6rifkguoU_wjf0mauEsIvs07ShaFu-rurU-9aa3fRz3mzLC73iaC43JGdk_R9YKLR30qI=w400-h533-k-no", "카페 지앙 (Café Giảng)": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RURpm1M71s6QlDuDtJWhXSQ-Gin9znzmfeRHyi5tCr_5HJ-nfsdWLsKeMBX0z82ql79wxqVik-iRE3w_POJHfqck-glRIJ8j0WUJosJ4gy_0IK7fd6Dyhz1x8PDkmca2JBzYkBfTmlD-aT=w400-h533-k-no", "Cà phê Lâm": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TgROxvVOXT7eMJ-cEcJxLToP4qfyMeDLj17ddgDwkCsku1nngJzjdg7EbiA_aNnGqlhcTtp5B9IwnFn7FebXO-wZpMQGtRFAL6hIzIN_8VcknUfgS3TKqGgbhXEYeij2tHHv5-F59f8JNy=w400-h533-k-no", "블랙버드 커피": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ta0kHVE5jgJW8ffQgO4kxQb6R8MJw0ra-4qsuYzUD-_X-kxyRzfGr51BppetErZmC8CgqRde8arDExzxRpdSh6WHSmUu-0kffqDyyrYRa47t8-eUgVqb1jLdbxX9q9bk2oyZy4lgVCLJFj=w400-h533-k-no", "Serein Cafe": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Ru7m8mPgd6x98rQt2nglLWCni7A0tQ5L1Lk4KNc3oKd9-ZU84R5ChBRV9XSLNMxKmpAI6oEAByvXFxna_Fq82xacBoW9JCuPk49nF5Z-5N3EvFsBag1gE-OGSGbqNsLAxSlrndkn1j2nin=w400-h533-k-no", "Loading T": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QW1dE8P-x5peJ0MNPCN3158FjuFw94iUfCRB8RXq35MQMmv-_K3jqDrdJEqYxiykFK1hEyClMvSZtm5tOGWPMMDxRfmYNPhg-HGoKSLp2zeSgpX-3HOgbOv0p4v-QfcWzw2_hNmfuNmSc=w400-h533-k-no", "giao mùa": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QVcHZlRY8ObpS51DiFNjPGyCRNbjKdoZdxDB0-bpNGNmQDgM8PrC9X2fvV3BdW-iGbWDvci4MV7feQV2zl7V25JrnEHZw1XIIIScApX4acEwfttYFZRyTxNMgleZuot1M82lWlrvAnlYQ9=w400-h533-k-no"};
+var TRIP_DATES=['2026-12-02','2026-12-03','2026-12-04','2026-12-05'];
+var LS_DONE=TRIP_CODE+'_done',LS_HIDDEN=TRIP_CODE+'_hidden';
+var TILE_EMO={'쌀국수':'🍜','분짜':'🍢','반쎄오·넴':'🥞','국수·당면':'🍝','반미':'🥖','볶음밥·덮밥':'🍚','꼬치·구이':'🍖','가정식·요리':'🍲','디저트':'🍧','기타':'🍽️'};
+function v8esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function v8t1(t){return (String(t||'').match(/\d{1,2}:\d{2}/)||[''])[0]}
+function v8min(t){var m=v8t1(t).split(':');return m.length<2?9999:Number(m[0])*60+Number(m[1])}
+function v8gq(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+function v8has(k,key){return lsLoad(k).indexOf(key)>-1}
+function v8toggle(k,key,on){var a=lsLoad(k).filter(function(x){return x!==key});if(on)a.push(key);lsSave(k,a)}
+
+/* ── KPI 칩: 여행 며칠째 · 다음 일정 · 예산 사용(현장 누적, 사전결제 제외) ── */
+function v8dayIdx(){var t=todayStr();var i=TRIP_DATES.indexOf(t);if(i>-1)return i+1;return t<TRIP_DATES[0]?0:99}
+function v8next(){var d=v8dayIdx(),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  var pick=function(day,after){var L=[].slice.call(document.querySelectorAll('#day'+day+' .tl-item'));for(var i=0;i<L.length;i++){var it=L[i];if(it.classList.contains('done'))continue;var tm=it.querySelector('.tl-time'),tt=it.querySelector('.tl-title');if(!tt)continue;if(v8min(tm&&tm.textContent)>=after)return {time:v8t1(tm&&tm.textContent),title:tt.textContent,day:day}}return null};
+  if(d===0)return pick(1,-1);if(d===99)return null;
+  return pick(d,nm)||(d<4?pick(d+1,-1):null)}
+function renderKpi(){var box=document.getElementById('kpiChips');if(!box)return;var d=v8dayIdx(),nx=v8next();
+  var c1=d===0?'<i>D-'+Math.round((new Date(TRIP_DATES[0]+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/864e5)+'</i>':d===99?'여행 끝':'<i>DAY '+d+'</i> / 4';
+  var spent=0;lsLoad(LS.expense).forEach(function(e){if(String(e.day)==='pre')return;var a=Number(String(e.amt).replace(/,/g,''))||0;spent+=e.cur==='KRW'?(VND_KRW?a/VND_KRW:0):a});
+  var bud=0;for(var k in DAY_BUDGET)bud+=DAY_BUDGET[k];var pct=bud?Math.round(spent/bud*100):0;
+  box.innerHTML='<div class="c"><span>여행</span><b>'+c1+'</b></div>'+
+   '<div class="c"><span>다음 일정'+(nx?' '+(nx.day!==d&&d>0&&d<99?'· DAY '+nx.day+' ':'')+nx.time:'')+'</span><b>'+(nx?v8esc(nx.title):'남은 일정 없음')+'</b></div>'+
+   '<div class="c"><span>예산 사용 (현장 누적)</span><b><i>'+pct+'%</i> · '+(spent>=10000?Math.round(spent/10000).toLocaleString()+'만₫':Math.round(spent).toLocaleString()+'₫')+'</b></div>'}
+
+/* ── 일정 체크리스트 ── */
+function clKey(it){var day=(it.closest('.day-content')||{}).id||'';var tm=it.querySelector('.tl-time'),tt=it.querySelector('.tl-title');return day+'|'+(tm?tm.textContent:'')+'|'+(tt?tt.textContent:'')}
+function clPlaceKey(title){var keys=Object.keys(PLACE_DB);for(var i=0;i<keys.length;i++)if(title.indexOf(keys[i])>-1)return keys[i];return null}
+function clStrip(t){return t.replace(/^[^0-9A-Za-z가-힣À-ỹ]+/,'').replace(/^(점심|저녁|아침|마사지)\s*[—-]\s*/,'').replace(/\s*\(.*?\)\s*$/,'')}
+function clDecorate(it){if(it.classList.contains('cl'))return;var card=it.querySelector('.tl-card');if(!card)return;
+  var key=clKey(it);if(v8has(LS_HIDDEN,key)&&!card.querySelector('.btn-delete')){it.remove();return}
+  it.classList.add('cl');if(v8has(LS_DONE,key))it.classList.add('done');
+  var tmEl=card.querySelector('.tl-time'),ttEl=card.querySelector('.tl-title'),dsEl=card.querySelector('.tl-desc'),tg=card.querySelector('.tag');
+  var time=tmEl?tmEl.textContent:'',title=ttEl?ttEl.textContent:'',tag=tg?tg.textContent:'',type=tg?(tg.className.match(/tag-(\w+)/)||[])[1]:'spot';
+  var day=Number(((it.closest('.day-content')||{}).id||'day1').replace('day',''));
+  var hd=document.createElement('button');hd.type='button';hd.className='cl-hd';
+  hd.innerHTML='<span class="cl-ck">✓</span><span class="cl-tm">'+v8esc(v8t1(time))+'</span><span class="cl-tt">'+v8esc(title)+'</span><span class="cl-ar">▼</span>';
+  hd.onclick=function(e){if(e.target.classList.contains('cl-ck')){var on=!it.classList.contains('done');it.classList.toggle('done',on);v8toggle(LS_DONE,clKey(it),on);clProgress(day);renderKpi()}else it.classList.toggle('open')};
+  var bd=document.createElement('div');bd.className='cl-bd';
+  var pk=clPlaceKey(title),p=pk?PLACE_DB[pk]:null,h='';
+  h+='<button type="button" class="more-btn" aria-label="더보기">⋯</button><div class="more-menu"><button type="button" data-a="edit">✏️ 편집</button><button type="button" class="del" data-a="del">🗑️ 삭제</button></div>';
+  h+='<div class="cl-when">'+v8esc(time)+(tag?' · '+v8esc(tag):'')+(p&&p.cat?' · '+v8esc(p.cat):'')+'</div>';
+  var bul=dsEl?dsEl.innerHTML.split(' · ').map(function(x){return x.trim()}).filter(Boolean):[];
+  if(bul.length)h+='<ul>'+bul.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>';
+  if(p){var info='';[['📍 주소',p.addr],['🕒 시간',p.hours],['💰 가격',p.price],['⭐ 평점',p.rating],['☎ 전화',p.tel],['📝 메모',p.note]].forEach(function(r){if(r[1])info+='<dt>'+r[0]+'</dt><dd>'+v8esc(r[1])+'</dd>'});if(info)h+='<dl class="cl-info">'+info+'</dl>'}
+  var mapUrl=p?p.url:(['food','cafe','spot','hotel','night'].indexOf(type)>-1?v8gq(clStrip(title)+' '+(day<3?'Ninh Binh':'Hanoi')):'');
+  h+='<div class="cl-btns">'+(mapUrl?'<a class="sbtn pri" target="_blank" rel="noopener" href="'+v8esc(mapUrl)+'">🗺️ 구글지도</a>':'')+(p&&p.lat?'<a class="sbtn" target="_blank" rel="noopener" href="'+v8esc(routeUrl(pk))+'">🧭 길찾기</a>':'')+'</div>';
+  bd.innerHTML=h;
+  var nb=card.querySelector('.nearby-box');if(nb)bd.insertBefore(nb,bd.querySelector('.cl-btns'));
+  var menu=bd.querySelector('.more-menu');
+  bd.querySelector('.more-btn').onclick=function(e){e.stopPropagation();var on=!menu.classList.contains('on');v8closeMenus();menu.classList.toggle('on',on)};
+  menu.onclick=function(e){var a=e.target.getAttribute('data-a');if(!a)return;v8closeMenus();if(a==='edit')clEdit(it);else clDelete(it)};
+  it.appendChild(hd);it.appendChild(bd)}
+function v8closeMenus(){[].forEach.call(document.querySelectorAll('.more-menu.on'),function(m){m.classList.remove('on')})}
+document.addEventListener('click',function(e){if(!e.target.closest('.more-menu')&&!e.target.closest('.more-btn'))v8closeMenus()});
+function clUserRec(it){var day=String(Number(((it.closest('.day-content')||{}).id||'day1').replace('day','')));var tm=it.querySelector('.tl-time').textContent,tt=it.querySelector('.tl-title').textContent;
+  if(!it.querySelector('.tl-card .btn-delete'))return null;var L=lsLoad(LS.schedule);for(var i=0;i<L.length;i++)if(String(L[i].day||1)===day&&(L[i].time||'')===tm&&L[i].title===tt)return L[i];return null}
+function clRemove(it){var day=Number(((it.closest('.day-content')||{}).id||'day1').replace('day',''));var key=clKey(it);var rec=clUserRec(it);
+  if(rec)lsRemove(LS.schedule,rec._id);else v8toggle(LS_HIDDEN,key,true);
+  if(v8has(LS_DONE,key))v8toggle(LS_DONE,key,false);it.remove();clProgress(day);renderKpi()}
+function clDelete(it){showConfirm(function(){clRemove(it)})}
+var _clEditing=null;
+function clEdit(it){var card=it.querySelector('.tl-card');var day=String(Number(((it.closest('.day-content')||{}).id||'day1').replace('day','')));var tg=card.querySelector('.tag');
+  var set=function(id,val){var el=document.getElementById(id);if(el)el.value=val};
+  set('sf-day',day);set('sf-time',card.querySelector('.tl-time').textContent);set('sf-title',card.querySelector('.tl-title').textContent);set('sf-desc',(card.querySelector('.tl-desc')||{textContent:''}).textContent);
+  var ty=tg?(tg.className.match(/tag-(\w+)/)||[])[1]:'spot';if(document.querySelector('#sf-type option[value="'+ty+'"]'))set('sf-type',ty);
+  _clEditing=it;var m=document.getElementById('modal-schedule');m.querySelector('.modal-title').textContent='📅 일정 편집';m.querySelector('.btn-submit').textContent='저장하기';openModal('schedule')}
+var _v8submitSchedule=submitSchedule;
+submitSchedule=function(){var it=_clEditing;if(it&&!v('sf-title')){alert('제목을 입력하세요');return}
+  if(it){_clEditing=null;clRemove(it)}
+  _v8submitSchedule()};
+var _v8closeModal=closeModal;
+closeModal=function(n){_v8closeModal(n);if(n==='schedule'){_clEditing=null;var m=document.getElementById('modal-schedule');m.querySelector('.modal-title').textContent='📅 일정 추가';m.querySelector('.btn-submit').textContent='추가하기'}};
+function clSort(tl){var L=[].slice.call(tl.querySelectorAll(':scope > .tl-item'));var S=L.map(function(it,i){return {it:it,i:i,m:v8min((it.querySelector('.tl-time')||{}).textContent)}});
+  var sorted=S.slice().sort(function(a,b){return (a.m-b.m)||(a.i-b.i)});var same=sorted.every(function(x,i){return x.it===L[i]});if(same)return;sorted.forEach(function(x){tl.appendChild(x.it)})}
+function clProgress(day){var dc=document.getElementById('day'+day);if(!dc)return;var tl=dc.querySelector('.timeline');if(!tl)return;var pr=dc.querySelector('.cl-prog');
+  if(!pr){pr=document.createElement('div');pr.className='cl-prog';pr.innerHTML='<span></span><span>☐ 를 누르면 완료 표시</span>';var bar=document.createElement('div');bar.className='cl-bar';bar.innerHTML='<i></i>';tl.parentNode.insertBefore(pr,tl);tl.parentNode.insertBefore(bar,tl)}
+  var all=tl.querySelectorAll('.tl-item').length,dn=tl.querySelectorAll('.tl-item.done').length;pr.firstChild.innerHTML='완료 <b>'+dn+'</b> / '+all;dc.querySelector('.cl-bar i').style.width=(all?dn/all*100:0)+'%'}
+function initChecklist(){[].forEach.call(document.querySelectorAll('.day-content'),function(dc){var tl=dc.querySelector('.timeline');if(!tl)return;var day=Number(dc.id.replace('day',''));
+  var run=function(){[].forEach.call(tl.querySelectorAll(':scope > .tl-item'),clDecorate);clSort(tl);clProgress(day)};run();
+  new MutationObserver(function(muts){if(muts.some(function(m){return m.addedNodes.length&&[].some.call(m.addedNodes,function(n){return n.classList&&n.classList.contains('tl-item')&&!n.classList.contains('cl')})})){run();renderKpi()}}).observe(tl,{childList:true})})}
+
+/* ── 맛집·카페 타일 + 상세 시트 ── */
+function tileName(c){var h=c.querySelector('h3');if(!h)return '';var t='';[].forEach.call(h.childNodes,function(n){if(n.nodeType===3)t+=n.textContent});return t.trim()}
+function tileKey(c){return (c.closest('#food-list')?'food':'cafe')+'|'+tileName(c)}
+function tileDecorate(c){if(c.classList.contains('tile'))return;var name=tileName(c),isFood=!!c.closest('#food-list');
+  if(v8has(LS_HIDDEN,tileKey(c))&&!c.querySelector('.btn-delete')){c.remove();return}
+  c.classList.add('tile');var img=PLACE_IMG[name];if(img){c.classList.add('ph');c.style.backgroundImage='url('+img+')'}
+  else{var em=document.createElement('span');em.className='tile-em';em.textContent=isFood?(TILE_EMO[c.dataset.menu]||'🍽️'):'☕';c.appendChild(em)}
+  var ds=c.querySelector('.list-desc'),r=ds&&ds.textContent.match(/(\d\.\d)\s*\(([\d,]+)\)/);if(r){var rt=document.createElement('span');rt.className='tile-rt';rt.textContent='★ '+r[1];c.appendChild(rt);c.dataset.rating=r[1];c.dataset.reviews=r[2]}
+  if(c.querySelector('.badge-must')){var pin=document.createElement('span');pin.className='tile-pin';pin.textContent='일정';c.appendChild(pin)}
+  c.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.btn-delete'))return;openPlaceSheet(c)})}
+var _psCard=null;
+function openPlaceSheet(c){_psCard=c;var name=tileName(c),img=PLACE_IMG[name],g=function(s){var el=c.querySelector(s);return el?el.textContent.trim():''};
+  var bdg=c.querySelector('.badge-type'),ml=c.querySelector('.map-link'),sec=c.closest('.region-section'),reg=sec?(sec.querySelector('.region-section-title')||{textContent:''}).textContent.trim():'';
+  var info='';[['🍽️ 추천',g('.reco b')],['📍 주소·시간',g('.address')],['💰 가격',g('.price')],['🏷️ 유형',bdg?bdg.textContent.trim():'']].forEach(function(r){if(r[1])info+='<dt>'+r[0]+'</dt><dd>'+v8esc(r[1])+'</dd>'});
+  var h=(img?'<div class="ps-pic" style="background-image:url('+img.replace(/=w\d+-h\d+/,'=w800-h500')+')"></div>':'')+
+   '<div class="ps-h"><h3>'+v8esc(name)+(c.querySelector('.star-mark')?' ⭐':'')+'</h3><button type="button" class="ps-x" onclick="closePlaceSheet()" aria-label="닫기">✕</button></div>'+
+   '<div class="ps-mt">'+(c.dataset.rating?'<b>★ '+c.dataset.rating+'</b> ('+c.dataset.reviews+') · ':'')+v8esc(g('.cn-name'))+(reg?' · '+v8esc(reg):'')+'</div>'+
+   (g('.list-desc')?'<p>'+v8esc(g('.list-desc'))+'</p>':'')+(info?'<dl class="cl-info">'+info+'</dl>':'')+
+   '<div class="ps-act">'+(ml&&ml.href?'<a class="sbtn pri" target="_blank" rel="noopener" href="'+v8esc(ml.href)+'">🗺️ 구글지도</a>':'')+
+   '<button type="button" class="more-btn" aria-label="더보기">⋯</button><div class="more-menu"><button type="button" class="del" data-a="del">🗑️ 삭제</button></div></div>';
+  var ps=document.getElementById('placeSheet');ps.innerHTML=h;var menu=ps.querySelector('.more-menu');
+  ps.querySelector('.more-btn').onclick=function(e){e.stopPropagation();menu.classList.toggle('on')};
+  menu.onclick=function(e){if(e.target.getAttribute('data-a')!=='del')return;menu.classList.remove('on');var card=_psCard;showConfirm(function(){var db=card.querySelector('.btn-delete');if(db){closePlaceSheet();var cb=db.onclick;v8userCardDelete(card)}else{v8toggle(LS_HIDDEN,tileKey(card),true);card.remove();closePlaceSheet()}v8recount()})};
+  document.getElementById('placeDim').classList.add('on');document.body.style.overflow='hidden';if(window.mbAsk)window.mbAsk.suppressFab(true)}
+function v8userCardDelete(card){var isFood=!!card.closest('#food-list'),k=isFood?LS.food:LS.cafe,name=tileName(card);var L=lsLoad(k);for(var i=0;i<L.length;i++)if(L[i].name===name){lsRemove(k,L[i]._id);break}card.remove()}
+function closePlaceSheet(){document.getElementById('placeDim').classList.remove('on');document.body.style.overflow='';if(window.mbAsk)window.mbAsk.suppressFab(!!document.querySelector('.modal-overlay.open'))}
+/* 카페: 지역 + 유형 필터 */
+var CAFE_REGION='all',CAFE_TYPE='all';
+filterCafe=function(key,btn){CAFE_REGION=key;setActive('cafe-filters',btn);applyCafeFilter()};
+function applyCafeFilter(){[].forEach.call(document.querySelectorAll('#cafe-list .region-section'),function(s){var showR=CAFE_REGION==='all'||s.dataset.region===CAFE_REGION,vis=0;
+  [].forEach.call(s.querySelectorAll('.list-card'),function(c){var b=c.querySelector('.badge-type');var ok=showR&&(CAFE_TYPE==='all'||(b&&b.textContent.trim()===CAFE_TYPE));c.style.display=ok?'':'none';if(ok)vis++});s.style.display=vis?'':'none'})}
+function initCafeTypeFilter(){var rf=document.getElementById('cafe-filters');if(!rf||document.getElementById('cafe-type-filters'))return;var cnt={},order=[];
+  [].forEach.call(document.querySelectorAll('#cafe-list .list-card .badge-type'),function(b){var t=b.textContent.trim();if(!cnt[t]){cnt[t]=0;order.push(t)}cnt[t]++});
+  var box=document.createElement('div');box.className='region-filters menu-filters';box.id='cafe-type-filters';
+  var mk=function(key,label,n){var b=document.createElement('button');b.className='region-btn'+(key==='all'?' active':'');b.innerHTML=v8esc(label)+' <span class="region-count">'+n+'</span>';b.onclick=function(){CAFE_TYPE=key;setActive('cafe-type-filters',b);applyCafeFilter()};return b};
+  box.appendChild(mk('all','전체 유형',document.querySelectorAll('#cafe-list .list-card').length));order.forEach(function(t){box.appendChild(mk(t,t,cnt[t]))});rf.parentNode.insertBefore(box,rf.nextSibling)}
+function v8recount(){}
+function initTiles(){['food-list','cafe-list'].forEach(function(id){var root=document.getElementById(id);if(!root)return;
+  [].forEach.call(root.querySelectorAll('.list-card'),tileDecorate);
+  [].forEach.call(root.querySelectorAll('.list-grid'),function(g){new MutationObserver(function(){[].forEach.call(g.querySelectorAll('.list-card:not(.tile)'),tileDecorate)}).observe(g,{childList:true})});
+  var lg=document.createElement('div');lg.className='grid-legend';lg.textContent='「일정」 표시 = 일정에 넣은 곳 · 타일을 누르면 상세가 열려요 · 사진: Google 지도';root.appendChild(lg)});
+  initCafeTypeFilter()}
+var _v8renderSpend=renderSpend;renderSpend=function(){_v8renderSpend.apply(this,arguments);renderKpi()};
+function initV18(){var kg=document.querySelector('.kpi-grid');if(kg&&!document.getElementById('kpiChips')){var k=document.createElement('div');k.className='k3';k.id='kpiChips';kg.parentNode.insertBefore(k,kg)}
+  if(!document.getElementById('placeDim')){var d=document.createElement('div');d.className='ps-dim';d.id='placeDim';d.innerHTML='<div class="ps" id="placeSheet"></div>';d.onclick=function(e){if(e.target===d)closePlaceSheet()};document.body.appendChild(d)}
+  initChecklist();initTiles();renderKpi();setInterval(renderKpi,60000)}
+
+document.addEventListener('DOMContentLoaded',function(){seedPrepaid();fetchRate();initMaps();initCrudBars();initAiFill();decoratePlaces();initDayExtras();renderSpend();initV18();startFirebaseListener();
 if(localStorage.getItem(TRIP_CODE+'_needpush')){localStorage.removeItem(TRIP_CODE+'_needpush');scheduleSyncToFirebase()}});
 
 </script>
@@ -965,11 +1197,11 @@ if(localStorage.getItem(TRIP_CODE+'_needpush')){localStorage.removeItem(TRIP_COD
   root.innerHTML = `
 <style>
 :host{all:initial;font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
-  --blue:#3182F6;--blue-press:#1B64DA;--blue-bg:#E8F3FF;--red:#F04452;
+  --blue:#FF385C;--blue-press:#E31C5F;--blue-bg:#FFE8EC;--red:#F04452;
   --g900:#191F28;--g700:#333D4B;--g600:#4E5968;--g500:#6B7684;--g400:#8B95A1;--g300:#B0B8C1;--g200:#E5E8EB;--g100:#F2F4F6;--g50:#F9FAFB;
   --surface:#fff;--dim:rgba(25,31,40,.45);--shadow:0 6px 20px rgba(0,0,0,.14)}
 @media (prefers-color-scheme: dark){
-  :host{--blue:#4593FC;--blue-press:#2F7DF0;--blue-bg:#1B2A44;--red:#F6606C;
+  :host{--blue:#FF5A76;--blue-press:#FF385C;--blue-bg:#3A1F25;--red:#F6606C;
     --g900:#F2F4F6;--g700:#D5DAE0;--g600:#B0B8C1;--g500:#8B95A1;--g400:#6B7684;--g300:#4E5968;--g200:#333A44;--g100:#262B33;--g50:#1E2228;
     --surface:#17171C;--dim:rgba(0,0,0,.6);--shadow:0 6px 20px rgba(0,0,0,.5)}
 }
